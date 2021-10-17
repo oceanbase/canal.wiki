@@ -2,6 +2,8 @@
 
 # 简介
 
+参考：https://github.com/alibaba/canal/wiki/%E7%AE%80%E4%BB%8B
+
 canal中主要提供了4个组件：
 - canal deployer：canal的server端，进行binlog到CanalEntry的转换。
 - canal admin：canal的配置管理服务，提供web页面管理canal的server端服务。
@@ -12,7 +14,7 @@ canal中主要提供了4个组件：
 
 ## Canal Deployer
 
-Canal Deployer的服务中有Server和Instance的概念，一个server代表一个deployer服务，一个instance代表一个实际的数据同步通路，在Canal Server中，一个Server可以有多个Instance。更多介绍参考https://github.com/alibaba/canal/wiki/%E7%AE%80%E4%BB%8B
+Canal Deployer的服务中有Server和Instance的概念，一个server代表一个deployer服务，一个instance代表一个实际的数据同步通路，在Canal Server中，一个Server可以有多个Instance。
 
 Canal Instance由Spring在运行时创建，其配置信息canal deployer的conf/canal.properties中指定。Canal本身提供了几种可以直接使用的配置，存放在conf/spring目录下。
 
