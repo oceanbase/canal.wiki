@@ -49,9 +49,9 @@ conf目录内容：
 - spring：spring配置文件，用于生成instance
 - example：canal instance的配置文件。此处的example对应canal.properties中的destination值
 
-操作流程：
-- MySQL -> OB：
-- OB作为数据源：https://github.com/oceanbase/canal/wiki/%E9%83%A8%E7%BD%B2Canal-Deployer-%EF%BC%88%E4%BB%A5OB%E4%BD%9C%E4%B8%BA%E6%95%B0%E6%8D%AE%E6%BA%90%EF%BC%89
+部署流程：
+- [部署canal.deployer（MySQL作为数据源）](https://github.com/oceanbase/canal/wiki/%E9%83%A8%E7%BD%B2canal.deployer%EF%BC%88MySQL%E4%BD%9C%E4%B8%BA%E6%95%B0%E6%8D%AE%E6%BA%90%EF%BC%89)
+- [部署canal.deployer（OB作为数据源）](https://github.com/oceanbase/canal/wiki/%E9%83%A8%E7%BD%B2canal.deployer%EF%BC%88OB%E4%BD%9C%E4%B8%BA%E6%95%B0%E6%8D%AE%E6%BA%90%EF%BC%89)
 
 ## Canal Adapter
 
@@ -59,4 +59,4 @@ conf目录内容：
 - application.yml：adapter的配置文件
 - rdb：用于存放rdb的映射配置，adapter会读取该目录下所有配置
 
-adapter rdb ：
+部署流程：[部署canal.adapter（rdb）](https://github.com/oceanbase/canal/wiki/%E9%83%A8%E7%BD%B2canal.adapter%EF%BC%88rdb%EF%BC%89)
