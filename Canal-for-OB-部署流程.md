@@ -3,10 +3,10 @@
 # 简介
 
 canal中主要提供了4个组件：
-● canal deployer：canal的server端，进行binlog到CanalEntry的转换。
-● canal admin：canal的配置管理服务，提供web页面管理canal的server端服务。
-● canal adapter：canal的客户端适配器，解析CanalEntry并将增量变动同步到目的端。
-● canal example：canal的client端示例，用户可以基于该部分代码实现自己的消费逻辑。
+- canal deployer：canal的server端，进行binlog到CanalEntry的转换。
+- canal admin：canal的配置管理服务，提供web页面管理canal的server端服务。
+- canal adapter：canal的客户端适配器，解析CanalEntry并将增量变动同步到目的端。
+- canal example：canal的client端示例，用户可以基于该部分代码实现自己的消费逻辑。
 
 我们的部署主要涉及前3个组件。
 
