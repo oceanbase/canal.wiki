@@ -1,5 +1,9 @@
 参考：https://github.com/alibaba/canal/wiki/AdminGuide#spring%E9%85%8D%E7%BD%AE
 
+# 前提
+
+部署[oblogproxy](https://github.com/oceanbase/oblogproxy)
+
 # 单机部署
 
 ## canal.properties
