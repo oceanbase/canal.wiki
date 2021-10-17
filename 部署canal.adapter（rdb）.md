@@ -124,7 +124,16 @@ dbMapping:
 
 其中dbMapping.database的值代表源库和目标库的schema名称，即两库的schema要一模一样。
 
-**注意**：OceanBase的日志中，库名字段是包含租户前缀的，而由于Canal对于DDL的同步是直接同步SQL语句，在SQL语句中不会出现租户名，因此，为了统一库名，Canal Server默认会在将日志转为CanalEntry时去掉库名中的租户前缀。该操作是可选的，当Canal Server关闭该改写逻辑时，上表中的database值也应当包含租户名，且这种情况下只能同步DML，不能处理改表的DDL。
+**注意**：
+
+OceanBase的日志中，LogMessage中的schema字段是包含租户名前缀的，而SQL语句中是不包含租户名的。由于Canal对DDL的同步实质上是直接同步SQL语句，Canal Server默认会在将日志转为CanalEntry时，去掉schema中的租户前缀，以保持DDL和DML中的schema一致。
+
+```
+canal.instance.oceanbase.tenant=sys
+canal.instance.parser.excludeTenantInDbName=true
+```
+
+该操作是可选的，当Canal Server关闭该改写逻辑时，上表中的database值也应当包含租户名，且这种情况下DDL可能会执行失败，需要特别留意。
 
 
 
