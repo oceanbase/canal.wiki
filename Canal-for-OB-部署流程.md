@@ -51,7 +51,7 @@ conf目录内容：
 
 操作流程：
 - MySQL -> OB：
-- OB -> MySQL：https://github.com/oceanbase/canal/wiki/%E9%83%A8%E7%BD%B2Canal-Deployer-%EF%BC%88%E4%BB%A5OB%E4%BD%9C%E4%B8%BA%E6%95%B0%E6%8D%AE%E6%BA%90%EF%BC%89
+- OB作为数据源：https://github.com/oceanbase/canal/wiki/%E9%83%A8%E7%BD%B2Canal-Deployer-%EF%BC%88%E4%BB%A5OB%E4%BD%9C%E4%B8%BA%E6%95%B0%E6%8D%AE%E6%BA%90%EF%BC%89
 
 ## Canal Adapter
 
