@@ -1,5 +1,11 @@
 参考 https://github.com/alibaba/canal/wiki/Sync-RDB
 
+# 简介
+
+Canal Adapter提供了对多种目标容器的支持，对于OceanBase社区版来说，主要应用其rdb模块，目的端容器为MySQL或社区版OceanBase。
+
+由于社区版OceanBase完全兼容MySQL协议，因此在使用时，将其视为MySQL配置即可。
+
 # 部署
 
 ## conf/application.yml
