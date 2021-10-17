@@ -1,8 +1,12 @@
 参考：https://github.com/alibaba/canal/wiki/AdminGuide#spring%E9%85%8D%E7%BD%AE
 
-# 前提
+# 准备
 
-部署[oblogproxy](https://github.com/oceanbase/oblogproxy)
+1. 部署OceanBase社区版：https://github.com/oceanbase/oceanbase
+2. 部署OceanBase Log Proxy服务：https://github.com/oceanbase/oblogproxy
+3. 其他项目依赖：
+  - 若部署HA集群，需要先部署Zookeeper
+  - 若使用MQ消费Server端的CanalEntry，需要先部署相应的MQ
 
 # 单机部署
 
