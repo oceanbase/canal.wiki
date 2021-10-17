@@ -126,7 +126,7 @@ dbMapping:
 
 **注意**：
 
-OceanBase的日志中，LogMessage中的schema字段是包含租户名前缀的，而SQL语句中是不包含租户名的。由于Canal对DDL的同步实质上是直接同步SQL语句，Canal Server默认会在将日志转为CanalEntry时，去掉schema中的租户前缀，以保持DDL和DML中的schema一致。
+当使用OceanBase作为数据源时，LogMessage中的原始schema字段是包含租户名前缀的，而SQL语句中是不包含租户名的。由于Canal对DDL的同步实质上是直接同步SQL语句，Canal Server默认会在将日志转为CanalEntry时，去掉schema中的租户前缀，以保持DDL和DML中的schema一致。
 
 ```
 canal.instance.oceanbase.tenant=sys
