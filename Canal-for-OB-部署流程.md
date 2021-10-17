@@ -43,6 +43,11 @@ Canal Admin就是为了简化部署操作而引入的一个管理平台服务。
 
 # 部署流程
 
+## 准备
+
+- JDK 8
+- 如果集群部署，需要安装Zookeeper
+
 ## Canal Deployer
 
 conf目录内容：
