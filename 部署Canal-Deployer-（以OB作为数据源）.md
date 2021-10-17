@@ -69,13 +69,13 @@ kafka.bootstrap.servers = 127.0.0.1:9092
 
 ```
 # oceanbase集群参数
-canal.instance.oceanbase.rsList=11.160.211.179:2882:2881
-canal.instance.oceanbase.username=ph@test
-canal.instance.oceanbase.password=123456
+canal.instance.oceanbase.rsList=127.0.0.1:2882:2881
+canal.instance.oceanbase.username=username
+canal.instance.oceanbase.password=password
 canal.instance.oceanbase.startTimestamp=0
 
 # oceanbase logproxy参数
-canal.instance.oceanbase.logproxy.address=100.88.121.143:8234
+canal.instance.oceanbase.logproxy.address=127.0.0.1:2983
 canal.instance.oceanbase.logproxy.sslEnabled=true
 canal.instance.oceanbase.logproxy.serverCert=../conf/${canal.instance.destination:}/ca.crt
 canal.instance.oceanbase.logproxy.clientCert=../conf/${canal.instance.destination:}/client.crt
@@ -132,7 +132,7 @@ mq模式下，以kafka为例
 
 ```
 canal.serverMode = kafka
-kafka.bootstrap.servers = 100.88.109.129:8886
+kafka.bootstrap.servers = 127.0.0.1:9092
 ```
 
 ## spring/ob-default-instance.xml
@@ -185,13 +185,13 @@ kafka.bootstrap.servers = 100.88.109.129:8886
 
 ```
 # oceanbase集群参数
-canal.instance.oceanbase.rsList=11.160.211.179:2882:2881
-canal.instance.oceanbase.username=ph@test
-canal.instance.oceanbase.password=123456
+canal.instance.oceanbase.rsList=127.0.0.1:2882:2881
+canal.instance.oceanbase.username=username
+canal.instance.oceanbase.password=password
 canal.instance.oceanbase.startTimestamp=0
 
 # oceanbase logproxy参数
-canal.instance.oceanbase.logproxy.address=100.88.121.143:8234
+canal.instance.oceanbase.logproxy.address=127.0.0.1:2983
 canal.instance.oceanbase.logproxy.sslEnabled=true
 canal.instance.oceanbase.logproxy.serverCert=../conf/${canal.instance.destination:}/ca.crt
 canal.instance.oceanbase.logproxy.clientCert=../conf/${canal.instance.destination:}/client.crt
