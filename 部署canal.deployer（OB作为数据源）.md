@@ -264,7 +264,7 @@ canal:
 ```
 
 此处的密码为原始密码，其通过SHA-1处理后的值对应canal server的配置项canal.admin.passwd，处理函数为
-[com.alibaba.otter.canal.protocol.SecurityUtil.scrambleGenPass](https://github.com/alibaba/canal/blob/5cc85ff2ded1a88fbb13c80da2f72c0aa3306e3d/protocol/src/main/java/com/alibaba/otter/canal/protocol/SecurityUtil.java#L43)。
+[com.alibaba.otter.canal.protocol.SecurityUtil.scrambleGenPass](https://github.com/alibaba/canal/blob/master/protocol/src/main/java/com/alibaba/otter/canal/protocol/SecurityUtil.java#L43)。
 
 ### 准备数据库
 
@@ -277,7 +277,7 @@ canal:
 ```
 
 进入 `http://127.0.0.1:8089/`。用户名和密码默认是admin和123456，这里的用户信息保存在canal_manager.canal_user表，表中的密码同样是
-[com.alibaba.otter.canal.protocol.SecurityUtil.scrambleGenPass](https://github.com/alibaba/canal/blob/5cc85ff2ded1a88fbb13c80da2f72c0aa3306e3d/protocol/src/main/java/com/alibaba/otter/canal/protocol/SecurityUtil.java#L43)处理过的。
+[com.alibaba.otter.canal.protocol.SecurityUtil.scrambleGenPass](https://github.com/alibaba/canal/blob/master/protocol/src/main/java/com/alibaba/otter/canal/protocol/SecurityUtil.java#L43)处理过的。
 
 ## Canal Server配置
 
