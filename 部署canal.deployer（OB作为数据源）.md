@@ -79,9 +79,10 @@ canal.instance.oceanbase.username=username
 canal.instance.oceanbase.password=password
 canal.instance.oceanbase.startTimestamp=0
 
-# oceanbase logproxy参数
+# oceanbase logproxy的地址
 canal.instance.oceanbase.logproxy.address=127.0.0.1:2983
-canal.instance.oceanbase.logproxy.sslEnabled=true
+# 与oceanbase logproxy间通信可以使用ssl加密，默认关闭
+canal.instance.oceanbase.logproxy.sslEnabled=false
 canal.instance.oceanbase.logproxy.serverCert=../conf/${canal.instance.destination:}/ca.crt
 canal.instance.oceanbase.logproxy.clientCert=../conf/${canal.instance.destination:}/client.crt
 canal.instance.oceanbase.logproxy.clientKey=../conf/${canal.instance.destination:}/client.key
