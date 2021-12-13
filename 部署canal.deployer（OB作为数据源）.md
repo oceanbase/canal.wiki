@@ -43,7 +43,7 @@ kafka.bootstrap.servers = 127.0.0.1:9092
 
 ```xml
 <!-- 继承ob的instance公共配置 -->
-<!-- 其中会指定读取instance配置目录，默认为example-ob/instance.properties -->
+<!-- 其中会指定读取instance配置目录，默认为example/ob-instance.properties -->
 <import resource="classpath:spring/ob-base-instance.xml"/>
 
 <!-- 设置位点管理器，默认使用内存+metaManager -->
