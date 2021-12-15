@@ -14,8 +14,8 @@ server_id=1 # 配置 MySQL replaction 需要定义，不要和 canal 的 slaveId
 检验：
 
 ```
-show variables like 'log_bin% ； #查看biglog是否开启成功
-show variables like 'binlog-format% ；# 查看binlog-format 是否为ROW 模式
+show variables like 'log_bin'; #查看biglog是否开启成功
+show variables like 'binlog_format'; # 查看binlog-format 是否为ROW 模式
 ```
 
 授权 canal 链接 MySQL 账号具有作为 MySQL slave 的权限, 如果已有账户可直接 grant
