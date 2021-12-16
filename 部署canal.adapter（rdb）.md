@@ -110,6 +110,8 @@ dbMapping:
 #    test1:
 ```
 
+注意：targetTable 官方仓库文档中描述的格式为“库名.表名”，实际测试中发现，程序会将数据库连接串中的库名作为实际使用的库名，因此若连接串中包含库名，此处需要只填表名。
+
 ### 按整库镜像同步
 
 ```
@@ -119,7 +121,7 @@ outerAdapterKey: mysql1
 concurrent: true
 dbMapping:
   mirrorDb: true
-  database: sys.test
+  database: test
 ```
 
 其中dbMapping.database的值代表源库和目标库的schema名称，即两库的schema要一模一样。
