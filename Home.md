@@ -35,6 +35,8 @@ Canal Deployer将增量日志转为CanalEntry之后，有两种消费方式：
 
 开始部署前，请先阅读[生产环境实践](https://github.com/oceanbase/canal/wiki/%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83%E5%AE%9E%E8%B7%B5)，根据自己的情况选择合适的部署方式。
 
+请使用最新release的安装包：https://github.com/oceanbase/canal/releases
+
 #### Canal Deployer
 
 [部署canal.deployer（MySQL作为数据源）](https://github.com/oceanbase/canal/wiki/%E9%83%A8%E7%BD%B2canal.deployer%EF%BC%88MySQL%E4%BD%9C%E4%B8%BA%E6%95%B0%E6%8D%AE%E6%BA%90%EF%BC%89)
