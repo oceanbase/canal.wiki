@@ -45,3 +45,4 @@ Canal Deployer将增量日志转为CanalEntry之后，有两种消费方式：
 
 #### Flink Connector
 
+[Canal对接Flink](https://github.com/oceanbase/canal/wiki/Canal%E5%AF%B9%E6%8E%A5Flink)
