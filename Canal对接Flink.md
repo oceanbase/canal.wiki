@@ -11,7 +11,7 @@ Flink在以Canal JSON作为数据源时，支持文件和Kafka两种模式。此
 
 ### 准备
 
-部署Canal Deployer，并使用Kafka模式。
+部署Canal Deployer，并使用Kafka模式。参考 https://github.com/oceanbase/canal/wiki#canal-deployer
 
 ### Flink部署
 
