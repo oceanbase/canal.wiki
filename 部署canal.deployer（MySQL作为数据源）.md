@@ -301,7 +301,11 @@ sh bin/startup.sh local
 ### 集群版
 
 启动集群版的流程：
-1. 在Canal Admin的集群管理页面创建一个集群，点击主配置编辑配置信息并保存
+1. 在Canal Admin的集群管理页面创建一个集群，点击主配置，编辑信息并保存。主要需要修改以下几项：
+- canal.zkServers：填写当前使用的zookeeper
+- canal.serverMode：填写使用的消费方式
+- canal.instance.global.spring.xml：填写使用的xml，此处应为`classpath:spring/default-instance.xml`
+
 2. 编辑Canal Server的conf/canal_local.properties文件，确保如下两条填写无误：
 
 ```
