@@ -89,3 +89,5 @@ insert into mysql_user select * from kafka_user;
 SET sql-client.execution.result-mode=tableau;
 select * from kafka_user;
 ```
+
+执行日志可以查看`log/flink-root-taskexecutor-*.log`
