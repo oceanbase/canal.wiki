@@ -40,7 +40,7 @@ MySQL Driver https://repo.maven.apache.org/maven2/mysql/mysql-connector-java/
 
 #### 4. 创建任务
 
-打开SQL Client
+打开[SQL Client](https://nightlies.apache.org/flink/flink-docs-release-1.13/docs/dev/table/sqlclient/)。
 
 ```shell
 ./bin/sql-client.sh
