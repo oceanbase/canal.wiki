@@ -8,7 +8,7 @@ otter是alibaba开源的一个数据同步工具，也是canal的父项目，它
 
 搭配otter使用时，otter和canal-for-ob均需要使用最新代码。
 
-### 准备
+### 0 准备
 
 必备组件：
 - ob集群：两个集群一个作为主集群，一个作为从集群。DML可以双向同步，DDL只支持从主集群向从集群同步。
@@ -19,34 +19,37 @@ otter是alibaba开源的一个数据同步工具，也是canal的父项目，它
 
 若从源码进行编译，还需要 Git 和 Maven
 
-### 安装otter压缩包
+### 1 安装otter压缩包
 
-获取最新的canal安装包
+#### 使用已发布的安装包
 
+- [manager.deployer-4.2.19-SNAPSHOT.tar.gz](https://github.com/oceanbase/canal/releases/download/canal-for-ob-rc3-bp1/manager.deployer-4.2.19-SNAPSHOT.tar.gz)
+- [node.deployer-4.2.19-SNAPSHOT.tar.gz](https://github.com/oceanbase/canal/releases/download/canal-for-ob-rc3-bp1/node.deployer-4.2.19-SNAPSHOT.tar.gz)
+
+#### 源码构建
+
+首先获取最新代码
 ```shell
 git clone https://github.com/oceanbase/canal.git
+git clone https://github.com/alibaba/otter.git
+```
+
+从源码构建有两种方式：
+- 分别构建otter和canal，然后替换otter中的canal依赖
+- 先本地安装canal，之后修改otter的pom文件进行构建
+
+##### 分别构建后替换otter依赖
+
+以 `/usr/local/otter` 作为安装目录为例，首先构建并解压otter和canal
+
+```shell
 cd canal
 ./mvnw clean package -DskipTests=true -Prelease
-```
-
-生成的压缩包在target目录下，将其中的 deployer 解压到部署目录，此处以 `/usr/local/otter` 为例
-
-```shell
 mkdir -p /usr/local/otter/canal
 tar -zxvf targer/canal.deployer-1.1.6-SNAPSHOT.tar.gz -C /usr/local/otter/canal
-```
 
-获取最新的otter安装包
-
-```shell
-git clone https://github.com/alibaba/otter.git
-cd otter
+cd ../otter
 mvn clean package -DskipTests=true -Prelease
-```
-
-生成的压缩包在target目录下，将manager和node分别解压到部署目录
-
-```shell
 mkdir -p /usr/local/otter/manager
 mkdir -p /usr/local/otter/node
 tar -zxvf targer/manager.deployer-4.2.19-SNAPSHOT.tar.gz -C /usr/local/otter/manager
@@ -69,35 +72,57 @@ cp canal/lib/lz4-java-1.8.0.jar node/lib/
 rm -f manager/lib/canal.prometheus*.jar
 ```
 
-### 初始化otter数据表
+##### 本地安装canal后构建otter
+
+本地安装canal
+
+```shell
+cd canal
+./mvnw clean install -DskipTests=true
+```
+
+修改otter的pom文件，将其中的`otter_canal_version`改成`1.1.6-SNAPSHOT`。之后打包otter并解压到指定目录
+
+```
+cd otter
+vim pom.xml
+mvn clean package -DskipTests=true -Prelease
+
+mkdir -p /usr/local/otter/manager
+mkdir -p /usr/local/otter/node
+tar -zxvf targer/manager.deployer-4.2.19-SNAPSHOT.tar.gz -C /usr/local/otter/manager
+tar -zxvf targer/node.deployer-4.2.19-SNAPSHOT.tar.gz -C /usr/local/otter/node
+```
+
+### 2 初始化otter数据表
 
 在 manager 元数据库中执行 [otter-manager-schema.sql](https://raw.github.com/alibaba/otter/master/manager/deployer/src/main/resources/sql/otter-manager-schema.sql)，在双向同步的ob集群分别执行 [otter-system-ddl-mysql.sql](https://raw.githubusercontent.com/alibaba/otter/master/node/deployer/src/main/resources/sql/otter-system-ddl-mysql.sql)。
 
 在ob执行授权语句时会出现报错，如果只有 REPLICATION 和 EXECUTE 相关的报错则可以忽略不计，这里我们并不需要这些权限。
 
-### 配置 manager
+### 3 配置 manager
 
 参考 https://github.com/alibaba/otter/wiki/Manager_Quickstart
 
-### 配置 node
+### 4 配置 node
 
 参考 https://github.com/alibaba/otter/wiki/Node_Quickstart
 
-### 创建双向同步channel
+### 5 创建双向同步channel
 
-#### 1. 配置管理：数据源配置
+#### 5.1 配置管理：数据源配置
 
 添加 MYSQL 类型数据源，添加ob集群的连接串作为URL，两个集群对应两个数据源。
 
-#### 2. 配置管理：数据表配置
+#### 5.2 配置管理：数据表配置
 
 分别为两个数据源创建需要同步的表格，此处的schema name不包含租户名，支持正则匹配。
 
-#### 3. 配置管理：canal配置
+#### 5.3 配置管理：canal配置
 
 为两个数据源添加canal，类型选择oceanbase。需要注意的是，因为canal实际上是直接跟oblogproxy相连接的，此处的数据库地址需要填写的是oblogproxy的ip和端口。其他参数可以参考 [部署canal.deployer（OB作为数据源）](https://github.com/oceanbase/canal/wiki/%E9%83%A8%E7%BD%B2canal.deployer%EF%BC%88OB%E4%BD%9C%E4%B8%BA%E6%95%B0%E6%8D%AE%E6%BA%90%EF%BC%89)。
 
-#### 4. 同步管理：Channel管理
+#### 5.4 同步管理：Channel管理
 
 首先创建一个channel，之后进入channel，创建两个方向的pipeline。
 
