@@ -35,12 +35,36 @@ git clone https://github.com/alibaba/otter.git
 ```
 
 从源码构建有两种方式：
-- 分别构建otter和canal，然后替换otter中的canal依赖
-- 先本地安装canal，之后修改otter的pom文件进行构建
 
-##### 分别构建后替换otter依赖
+a. 先本地安装canal，之后修改otter的pom文件进行构建
 
-以 `/usr/local/otter` 作为安装目录为例，首先构建并解压otter和canal
+b. 分别构建otter和canal，然后替换otter中的canal依赖
+
+##### a. 本地安装canal后构建otter
+
+本地安装canal
+
+```shell
+cd canal
+./mvnw clean install -DskipTests=true
+```
+
+修改otter的pom文件，将其中的`otter_canal_version`改成`1.1.6-SNAPSHOT`。之后打包otter并解压到指定目录，以 `/usr/local/otter` 为例
+
+```
+cd otter
+vim pom.xml
+mvn clean package -DskipTests=true -Prelease
+
+mkdir -p /usr/local/otter/manager
+mkdir -p /usr/local/otter/node
+tar -zxvf targer/manager.deployer-4.2.19-SNAPSHOT.tar.gz -C /usr/local/otter/manager
+tar -zxvf targer/node.deployer-4.2.19-SNAPSHOT.tar.gz -C /usr/local/otter/node
+```
+
+##### b. 分别构建后替换otter依赖
+
+构建并解压otter和canal到指定目录，以 `/usr/local/otter` 为例
 
 ```shell
 cd canal
@@ -70,28 +94,6 @@ cp canal/lib/common-1.0.3.jar node/lib/
 cp canal/lib/logproxy-client-1.0.3.jar node/lib/ 
 cp canal/lib/lz4-java-1.8.0.jar node/lib/
 rm -f manager/lib/canal.prometheus*.jar
-```
-
-##### 本地安装canal后构建otter
-
-本地安装canal
-
-```shell
-cd canal
-./mvnw clean install -DskipTests=true
-```
-
-修改otter的pom文件，将其中的`otter_canal_version`改成`1.1.6-SNAPSHOT`。之后打包otter并解压到指定目录
-
-```
-cd otter
-vim pom.xml
-mvn clean package -DskipTests=true -Prelease
-
-mkdir -p /usr/local/otter/manager
-mkdir -p /usr/local/otter/node
-tar -zxvf targer/manager.deployer-4.2.19-SNAPSHOT.tar.gz -C /usr/local/otter/manager
-tar -zxvf targer/node.deployer-4.2.19-SNAPSHOT.tar.gz -C /usr/local/otter/node
 ```
 
 ### 2 初始化otter数据表
