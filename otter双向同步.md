@@ -34,7 +34,14 @@ git clone https://github.com/oceanbase/canal.git
 git clone https://github.com/alibaba/otter.git
 ```
 
-从源码构建有两种方式：
+安装otter的本地依赖
+
+```shell
+cd otter
+bash install.sh
+```
+
+从源码构建otter有两种方式：
 
 a. 先本地安装canal，之后修改otter的pom文件进行构建
 
