@@ -10,13 +10,14 @@ otter是alibaba开源的一个数据同步工具，也是canal的父项目，它
 
 ### 准备
 
+必备组件：
 - ob集群：两个集群一个作为主集群，一个作为从集群。DML可以双向同步，DDL只支持从主集群向从集群同步。
 - [oblogproxy](https://github.com/oceanbase/oblogproxy)：确保oblogproxy和ob集群之间的网络通畅，可以使用 [logproxy-client](https://github.com/oceanbase/oblogclient/blob/master/logproxy-client/src/test/java/com/oceanbase/clogproxy/client/LogProxyClientTest.java) 进行验证。
 - 元信息数据库：可以使用单独的db，也可以使用ob集群中的一个。
-- jdk 8
-- maven
-- zookeeper
-- git
+- Zookeeper：otter manager 和 otter node 运行依赖
+- JDK 8：otter manager 和 otter node 运行环境
+
+若从源码进行编译，还需要 Git 和 Maven
 
 ### 安装otter压缩包
 
