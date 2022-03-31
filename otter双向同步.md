@@ -41,14 +41,6 @@ cd otter
 bash install.sh
 ```
 
-从源码构建otter有两种方式：
-
-a. 先本地安装canal，之后修改otter的pom文件进行构建
-
-b. 分别构建otter和canal，然后替换otter中的canal依赖
-
-##### a. 本地安装canal后构建otter
-
 本地安装canal
 
 ```shell
@@ -67,40 +59,6 @@ mkdir -p /usr/local/otter/manager
 mkdir -p /usr/local/otter/node
 tar -zxvf targer/manager.deployer-4.2.19-SNAPSHOT.tar.gz -C /usr/local/otter/manager
 tar -zxvf targer/node.deployer-4.2.19-SNAPSHOT.tar.gz -C /usr/local/otter/node
-```
-
-##### b. 分别构建后替换otter依赖
-
-构建并解压otter和canal到指定目录，以 `/usr/local/otter` 为例
-
-```shell
-cd canal
-./mvnw clean package -DskipTests=true -Prelease
-mkdir -p /usr/local/otter/canal
-tar -zxvf targer/canal.deployer-1.1.6-SNAPSHOT.tar.gz -C /usr/local/otter/canal
-
-cd ../otter
-mvn clean package -DskipTests=true -Prelease
-mkdir -p /usr/local/otter/manager
-mkdir -p /usr/local/otter/node
-tar -zxvf targer/manager.deployer-4.2.19-SNAPSHOT.tar.gz -C /usr/local/otter/manager
-tar -zxvf targer/node.deployer-4.2.19-SNAPSHOT.tar.gz -C /usr/local/otter/node
-```
-
-替换 manager 和 node 目录下的依赖为最新的canal
-
-```shell
-cd /usr/local/otter
-
-rm -rf manager/lib/canal.*
-cp canal/lib/canal.* manager/lib/
-
-rm -rf node/lib/canal.*
-cp canal/lib/canal.* node/lib/
-cp canal/lib/common-1.0.3.jar node/lib/
-cp canal/lib/logproxy-client-1.0.3.jar node/lib/ 
-cp canal/lib/lz4-java-1.8.0.jar node/lib/
-rm -f manager/lib/canal.prometheus*.jar
 ```
 
 ### 2 初始化otter数据表
