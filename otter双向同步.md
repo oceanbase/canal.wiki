@@ -34,18 +34,18 @@ git clone https://github.com/oceanbase/canal.git
 git clone https://github.com/alibaba/otter.git
 ```
 
-安装otter的本地依赖
-
-```shell
-cd ${otter_repo}/lib
-bash install.sh
-```
-
 本地安装canal
 
 ```shell
 cd ${canal_repo}
 ./mvnw clean install -DskipTests=true
+```
+
+安装otter的本地依赖
+
+```shell
+cd ${otter_repo}/lib
+bash install.sh
 ```
 
 修改otter的pom文件，将其中的`otter_canal_version`改成`1.1.6-SNAPSHOT`，之后构建项目
