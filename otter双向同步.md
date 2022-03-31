@@ -21,7 +21,7 @@ otter是alibaba开源的一个数据同步工具，也是canal的父项目，它
 
 ### 1 安装otter压缩包
 
-#### 使用已发布的安装包
+#### 下载压缩包
 
 - [manager.deployer-4.2.19-SNAPSHOT.tar.gz](https://github.com/oceanbase/canal/releases/download/canal-for-ob-rc4/manager.deployer-4.2.19-SNAPSHOT.tar.gz)
 - [node.deployer-4.2.19-SNAPSHOT.tar.gz](https://github.com/oceanbase/canal/releases/download/canal-for-ob-rc4/node.deployer-4.2.19-SNAPSHOT.tar.gz)
