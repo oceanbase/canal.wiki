@@ -37,29 +37,25 @@ git clone https://github.com/alibaba/otter.git
 安装otter的本地依赖
 
 ```shell
-cd otter
+cd ${otter_repo}/lib
 bash install.sh
 ```
 
 本地安装canal
 
 ```shell
-cd canal
+cd ${canal_repo}
 ./mvnw clean install -DskipTests=true
 ```
 
-修改otter的pom文件，将其中的`otter_canal_version`改成`1.1.6-SNAPSHOT`。之后打包otter并解压到指定目录，以 `/usr/local/otter` 为例
+修改otter的pom文件，将其中的`otter_canal_version`改成`1.1.6-SNAPSHOT`，之后构建项目
 
 ```
-cd otter
-vim pom.xml
+cd ${otter_repo}
 mvn clean package -DskipTests=true -Prelease
-
-mkdir -p /usr/local/otter/manager
-mkdir -p /usr/local/otter/node
-tar -zxvf targer/manager.deployer-4.2.19-SNAPSHOT.tar.gz -C /usr/local/otter/manager
-tar -zxvf targer/node.deployer-4.2.19-SNAPSHOT.tar.gz -C /usr/local/otter/node
 ```
+
+生成的压缩包在target目录下。
 
 ### 2 初始化otter数据表
 
