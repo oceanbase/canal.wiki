@@ -65,11 +65,13 @@ mvn clean package -DskipTests=true -Prelease
 
 ### 3 配置 manager
 
-参考 https://github.com/alibaba/otter/wiki/Manager_Quickstart
+[Manager_Quickstart](https://github.com/alibaba/otter/wiki/Manager_Quickstart) 
+
+[Manager配置介绍](https://github.com/alibaba/otter/wiki/Manager%E9%85%8D%E7%BD%AE%E4%BB%8B%E7%BB%8D)
 
 ### 4 配置 node
 
-参考 https://github.com/alibaba/otter/wiki/Node_Quickstart
+首先在机器管理页面添加Zookeeper，之后添加Node，配置参考 [Node_Quickstart](https://github.com/alibaba/otter/wiki/Node_Quickstart)
 
 ### 5 创建双向同步channel
 
@@ -83,7 +85,12 @@ mvn clean package -DskipTests=true -Prelease
 
 #### 5.3 配置管理：canal配置
 
-为两个数据源添加canal，类型选择oceanbase。需要注意的是，因为canal实际上是直接跟oblogproxy相连接的，此处的数据库地址需要填写的是oblogproxy的ip和端口。其他参数可以参考 [部署canal.deployer（OB作为数据源）](https://github.com/oceanbase/canal/wiki/%E9%83%A8%E7%BD%B2canal.deployer%EF%BC%88OB%E4%BD%9C%E4%B8%BA%E6%95%B0%E6%8D%AE%E6%BA%90%EF%BC%89)。
+为两个数据源添加canal，类型选择oceanbase。必填的项目带有红星，其中oceeanbase特有的选项有
+- 数据库地址：因为canal实际上是直接跟oblogproxy相连接的，此处的数据库地址需要填写的是oblogproxy的ip和端口。
+- rsList：数据源ob集群的root server list，可以使用 `show parameters like 'rootservice_list';` 查看。
+- tenant：订阅数据的租户名，一个canal 实例只能订阅一个租户的数据。
+
+更多的配置介绍参考 [部署canal.deployer（OB作为数据源）](https://github.com/oceanbase/canal/wiki/%E9%83%A8%E7%BD%B2canal.deployer%EF%BC%88OB%E4%BD%9C%E4%B8%BA%E6%95%B0%E6%8D%AE%E6%BA%90%EF%BC%89)。
 
 #### 5.4 同步管理：Channel管理
 
