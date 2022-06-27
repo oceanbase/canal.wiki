@@ -69,13 +69,66 @@ SET sql_mode='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,
 
 ### 3 配置 manager
 
-[Manager_Quickstart](https://github.com/alibaba/otter/wiki/Manager_Quickstart) 
+参考：
+- [Manager_Quickstart](https://github.com/alibaba/otter/wiki/Manager_Quickstart) 
+- [Manager配置介绍](https://github.com/alibaba/otter/wiki/Manager%E9%85%8D%E7%BD%AE%E4%BB%8B%E7%BB%8D)
 
-[Manager配置介绍](https://github.com/alibaba/otter/wiki/Manager%E9%85%8D%E7%BD%AE%E4%BB%8B%E7%BB%8D)
+解压 manager 安装包，修改 `/conf/otter.properties` 以下配置
+
+```
+## 域名和端口，用于 web 页面和 node 访问 manager
+otter.domainName = otter
+otter.port = 8080
+
+## 元数据库连接信息
+otter.database.driver.class.name = com.mysql.jdbc.Driver
+otter.database.driver.url = jdbc:mysql://127.0.0.1:3306/otter?useSSL=false
+otter.database.driver.username = root
+otter.database.driver.password = pswd
+
+## 与 node 通信的端口
+otter.communication.manager.port = 1099
+
+## 通信线程池大小
+otter.communication.pool.size = 10
+
+## zookeeper 配置
+otter.zookeeper.cluster.default = 127.0.0.1:2181
+otter.zookeeper.sessionTimeout = 60000
+```
+
+配置完成后，执行 `./bin/startup.sh` 启动服务，之后可以通过 `${otter.domainName}:${otter.communication.manager.port}` 访问页面。
 
 ### 4 配置 node
 
-首先在机器管理页面添加Zookeeper，之后添加Node，配置参考 [Node_Quickstart](https://github.com/alibaba/otter/wiki/Node_Quickstart)
+参考：[Node_Quickstart](https://github.com/alibaba/otter/wiki/Node_Quickstart)
+
+#### 4.1 在 manager 页面配置 node
+首先，在 manager 页面的机器管理模块点击 zookeper 管理，添加 Zookeeper。之后点击机器管理模块的 Node 管理，添加 Node。
+- 机器名称：可以随意定义，方便自己记忆即可
+- 机器ip：对应node节点将要部署的机器ip，如果有多ip时，可选择其中一个ip进行暴露. (此ip是整个集群通讯的入口，实际情况千万别使用127.0.0.1，否则多个机器的node节点会无法识别)
+- 机器端口：对应node节点将要部署时启动的数据通讯端口，建议值：2088。
+- 下载端口：对应node节点将要部署时启动的数据下载端口，建议值：9090。
+- MBean端口：对应node节点将要部署时启动的 MBeanServer 端口。
+- 外部ip ：机器的公网 ip，填写后将允许通讯的时候走公网处理。
+- zookeeper集群：绑定的zookeeper集群。
+
+#### 4.2 启动 node
+添加 node 完成后，在列表页可以拿到该 node 的序号，该序号也就是 node 的 id，简称 nid。
+下一步，解压 node 安装包，并将上述的 nid 写入到文件
+
+```
+echo ${nid} > conf/nid
+```
+
+修改配置文件 `conf/otter.properties` 
+
+```
+## manager 的通信地址，应与 manager 中的配置一致
+otter.manager.address = 127.0.0.1:1099
+```
+
+之后执行 `./bin/startup.sh` 启动 node，可以在 manager 页面看到对应的 node 已经转为 `已启动` 状态。
 
 ### 5 创建双向同步channel
 
