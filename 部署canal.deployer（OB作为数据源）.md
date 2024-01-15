@@ -75,9 +75,12 @@ kafka.bootstrap.servers = 127.0.0.1:9092
 ```
 # oceanbase集群参数
 canal.instance.oceanbase.rsList=127.0.0.1:2882:2881
-canal.instance.oceanbase.username=username
+canal.instance.oceanbase.username=username@test
 canal.instance.oceanbase.password=password
 canal.instance.oceanbase.startTimestamp=0
+
+# 监听的租户，4.x 版本只能监听非 sys 租户
+canal.instance.oceanbase.tenant=test
 
 # oceanbase logproxy的地址
 canal.instance.oceanbase.logproxy.address=127.0.0.1:2983
@@ -87,12 +90,8 @@ canal.instance.oceanbase.logproxy.serverCert=../conf/${canal.instance.destinatio
 canal.instance.oceanbase.logproxy.clientCert=../conf/${canal.instance.destination:}/client.crt
 canal.instance.oceanbase.logproxy.clientKey=../conf/${canal.instance.destination:}/client.key
 
-# 是否要在库名中去掉租户前缀。logproxy输出的日志中库名默认为 [tenant].[db]
-canal.instance.parser.excludeTenantInDbName=true
-canal.instance.oceanbase.tenant=sys
-
-# 日志过滤。格式为[tenant].[database].[table]，支持正则
-canal.instance.filter.regex=sys.canal_test.*
+# 监听表范围
+canal.instance.filter.regex=schema1.tableName1,schema2.tableName2
 ```
 
 若是在mq模式下，需要增加mq的配置
